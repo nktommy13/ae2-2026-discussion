@@ -1,0 +1,11 @@
+const fs=require('fs'),path=require('path'),katex=require('katex');
+const [,,src,out]=process.argv;
+let html=fs.readFileSync(src,'utf8');
+const r=(tex,display)=>katex.renderToString(tex.trim(),{displayMode:display,throwOnError:true,trust:true,strict:false,output:'html'});
+html=html.replace(/<md>([\s\S]*?)<\/md>/g,(_,t)=>r(t,true)).replace(/<m>([\s\S]*?)<\/m>/g,(_,t)=>r(t,false));
+const dist=path.dirname(require.resolve('katex/dist/katex.min.css'));
+let css=fs.readFileSync(path.join(dist,'katex.min.css'),'utf8');
+css=css.replace(/src:([^;}]*)/g,(m,list)=>{const w=list.match(/url\((fonts\/[^)]+\.woff2)\)/);
+  const b64=fs.readFileSync(path.join(dist,w[1])).toString('base64');return `src:url(data:font/woff2;base64,${b64}) format("woff2")`;});
+html=html.replace('/*KATEX_CSS*/',()=>css);
+fs.writeFileSync(out,html);console.log('ok',(html.length/1024).toFixed(0)+'KB');

@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discussion: Li &amp; Sijp</title>
+<style>
+/*KATEX_CSS*/
+</style>
+<style>
+:root{
+  --bg:#070b14; --bg2:#0d1424; --ink:#eef2f9; --mute:#93a0b8; --faint:#56627a;
+  --line:rgba(255,255,255,.10); --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.075);
+  --edge:#c9d2e3; --nodeStroke:#0b0f19;
+  --c1:#6f8ff0; --c2:#f0955a; --c3:#74c27a; --c4:#c98af0; --c5:#f0c75a;
+  --gold:#ffd166; --cyan:#5fd7ff;
+  --shadow:0 20px 60px rgba(0,0,0,.45);
+}
+:root[data-theme="light"]{
+  --bg:#f6f7fb; --bg2:#ffffff; --ink:#131926; --mute:#56607a; --faint:#9aa3b5;
+  --line:rgba(10,20,40,.12); --card:rgba(255,255,255,.75); --card2:rgba(255,255,255,.95);
+  --edge:#3d4452; --nodeStroke:#1a1f2b; --gold:#d99a00; --cyan:#0a8fc2;
+  --shadow:0 18px 50px rgba(20,30,60,.12);
+}
+*{box-sizing:border-box}
+.noanim *,.noanim *::before,.noanim *::after{transition:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;
+  font-family:"Avenir Next","Avenir","Helvetica Neue","Segoe UI",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;}
+body{background:radial-gradient(1200px 800px at 75% 20%, rgba(111,143,240,.10), transparent 60%),
+                radial-gradient(900px 700px at 10% 90%, rgba(201,138,240,.08), transparent 60%), var(--bg);}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#deck{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center;z-index:1}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.035);filter:blur(8px);
+  transition:opacity .7s ease, transform .9s cubic-bezier(.2,.7,.2,1), filter .7s ease, visibility 0s linear .7s;}
+.slide.past{transform:scale(.965)}
+.slide.active{opacity:1;visibility:visible;transform:none;filter:none;
+  transition:opacity .7s ease .1s, transform .9s cubic-bezier(.2,.7,.2,1) .1s, filter .7s ease .1s, visibility 0s;}
+
+/* fragments */
+[data-step]{opacity:0;transform:translateY(22px);
+  transition:opacity .6s ease var(--d,0s), transform .85s cubic-bezier(.2,.75,.2,1) var(--d,0s);}
+[data-step].fx-pop{transform:scale(.86)}
+[data-step].fx-left{transform:translateX(-36px)}
+[data-step].fx-right{transform:translateX(36px)}
+[data-step].fx-fade{transform:none}
+[data-step].shown{opacity:1;transform:none}
+
+/* type */
+.head{position:absolute;left:90px;right:90px;top:54px}
+.kicker{font-size:17px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:600}
+h1,h2{margin:0;font-weight:700;letter-spacing:-.015em;line-height:1.08}
+h2{font-size:54px;margin-top:10px}
+.grad{background:linear-gradient(92deg,var(--c1),var(--c4) 55%,var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gold{color:var(--gold)}
+.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tag{display:inline-block;font-size:15px;font-weight:600;letter-spacing:.06em;padding:5px 12px;border-radius:999px;
+  border:1px solid var(--line);color:var(--mute)}
+.tag.goldtag{color:#1a1300;background:var(--gold);border-color:transparent}
+.footer{position:absolute;left:90px;bottom:30px;font-size:15px;color:var(--faint);letter-spacing:.04em}
+.katex{font-size:1.08em}
+.hlA{color:var(--c5)} .hlP{color:var(--c1)}
+
+/* chrome */
+#progress{position:fixed;left:0;bottom:0;height:3px;width:0;z-index:5;
+  background:linear-gradient(90deg,var(--c1),var(--c4),var(--c2));transition:width .6s cubic-bezier(.2,.7,.2,1)}
+#counter{position:fixed;right:22px;bottom:14px;z-index:5;font-size:14px;color:var(--faint);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+#hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;font-size:14px;color:var(--faint);
+  transition:opacity .8s;letter-spacing:.04em;white-space:nowrap}
+#hint kbd{font-family:inherit;border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin:0 2px}
+
+/* ---------- S1 title ---------- */
+#s1 .left{position:absolute;left:110px;top:150px;width:860px}
+#s1 .kicker{margin-bottom:34px}
+#s1 .disc{font-size:24px;color:var(--mute);letter-spacing:.04em;margin-bottom:14px}
+#s1 h1{font-size:62px;line-height:1.1}
+#s1 .authors{margin-top:34px;font-size:27px}
+#s1 .authors span{color:var(--mute);font-size:22px}
+#s1 .rule{width:120px;height:4px;border-radius:4px;margin:46px 0 30px;background:linear-gradient(90deg,var(--c1),var(--c4))}
+#s1 .me{font-size:24px;color:var(--mute)} #s1 .me b{color:var(--ink);font-weight:600}
+#s1 .hero{position:absolute;right:70px;top:150px;width:560px;height:560px}
+
+/* figure (shared) */
+.fig .edge{stroke:var(--edge);stroke-linecap:round;fill:none;
+  transition:stroke-width 1.3s cubic-bezier(.6,0,.2,1), opacity .6s ease}
+.fig .node .main{stroke:var(--nodeStroke);stroke-width:2.5;transition:fill .6s, stroke .6s}
+.fig .node text{font:600 21px KaTeX_Main,"Times New Roman",serif;fill:#10131a;text-anchor:middle;dominant-baseline:central}
+.fig .node{transition:opacity .6s}
+.fig .halo{opacity:0}
+
+/* ---------- S2 favourite figure ---------- */
+#s2 .figbox{position:absolute;left:90px;top:170px;width:620px;height:580px}
+#s2 .right{position:absolute;left:800px;top:200px;width:720px}
+#s2 .mlabel{display:flex;align-items:center;gap:18px}
+#s2 .mname{position:relative;width:96px;height:60px;font-size:30px;text-align:right}
+#s2 .mname>div{position:absolute;right:0;top:50%;transform:translateY(-50%);transition:opacity .6s}
+.matrix{position:relative;display:grid;grid-template-columns:repeat(5,92px);padding:6px 14px;
+  font-family:KaTeX_Main,"Times New Roman",serif;font-size:28px;font-variant-numeric:tabular-nums}
+.matrix::before,.matrix::after{content:"";position:absolute;top:0;bottom:0;width:12px;border:2.5px solid var(--ink);opacity:.85}
+.matrix::before{left:0;border-right:none}
+.matrix::after{right:0;border-left:none}
+.cell{text-align:right;padding:5px 12px 5px 0;border-radius:8px;transition:background .5s,color .5s}
+.cell.dg{color:var(--mute)}
+.showzeros .cell.z{animation:zglow 1.4s ease 2}
+@keyframes zglow{0%,100%{background:transparent;color:var(--ink)}45%{background:rgba(255,209,102,.22);color:var(--gold)}}
+.hl3 .cell.r3.nz{background:rgba(116,194,122,.18);color:var(--c3)}
+#s2 .caps{position:relative;height:300px;margin-top:40px}
+#s2 .cap{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1)}
+#s2 .cap.on{opacity:1;transform:none}
+#s2 .cap .tag{margin-bottom:16px}
+#s2 .cap p{font-size:30px;line-height:1.4;margin:0}
+#s2 .cap .sm{font-size:22px;color:var(--mute);margin-top:10px}
+#s2 .strip{position:absolute;left:90px;right:90px;bottom:40px;padding:14px 28px;display:flex;align-items:baseline;gap:24px;font-size:20px;white-space:nowrap}
+#s2 .strip .num{font-size:30px;font-weight:700}
+#s2 .strip .sep{width:1px;height:30px;background:var(--line);align-self:center}
+.flow .edge:not(.to3){opacity:.14}
+.flow .node.n2,.flow .node.n4{opacity:.3}
+.flow .n3 .main{fill:var(--bg)!important;stroke:var(--c3);stroke-dasharray:7 6;stroke-width:3.2}
+.flow .n3 text{fill:var(--c3)}
+.fig .wl,.fig .nosale{opacity:0;transition:opacity .6s .5s;font:700 17px "Avenir Next",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.flow .wl,.flow .nosale{opacity:1}
+.fig .nosale{fill:var(--c3);font-size:12px;letter-spacing:.14em}
+
+/* ---------- S3 why fixed ---------- */
+#s3 .lock{position:absolute;left:90px;top:200px;width:560px;height:560px}
+#s3 .shackle{transform-origin:330px 210px;transition:transform 1.2s cubic-bezier(.5,-0.4,.3,1.4)}
+#s3.open .shackle{transform:translateY(-38px) rotate(28deg)}
+#s3 .ring{transition:stroke 1s, filter 1s}
+#s3.open .ring{stroke:var(--gold);filter:drop-shadow(0 0 18px rgba(255,209,102,.7))}
+#s3 .bigW{font:italic 210px KaTeX_Math,"Times New Roman",serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+#s3 .reasons{position:absolute;left:700px;top:190px;width:810px;display:flex;flex-direction:column;gap:14px}
+#s3 .reason{display:flex;align-items:center;gap:24px;padding:17px 26px}
+#s3 .reason .n{font-size:30px;font-weight:700;width:52px;flex:none;background:linear-gradient(180deg,var(--c1),var(--c4));-webkit-background-clip:text;background-clip:text;color:transparent}
+#s3 .reason .t{font-size:27px;font-weight:600}
+#s3 .reason .d{font-size:20px;color:var(--mute);margin-top:3px}
+#s3 .verdict{position:absolute;left:90px;width:560px;top:770px;text-align:center;font-size:27px;line-height:1.35}
+
+/* ---------- S4 map ---------- */
+#s4 .zones{position:absolute;left:100px;right:100px;top:190px;height:640px;display:flex}
+#s4 .zone{flex:1;border-left:1px dashed var(--line);padding-top:4px;text-align:center;font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600}
+#s4 .zone:first-child{border-left:none}
+#s4 .zone.mid{background:linear-gradient(180deg,rgba(255,209,102,.06),transparent 70%);color:var(--gold)}
+#s4 svg.axis{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+#s4 .lit{position:absolute;padding:16px 20px;font-size:17px;line-height:1.38}
+#s4 .lit .t{font-size:22px;font-weight:600;margin-bottom:7px;line-height:1.2}
+#s4 .lit .r{color:var(--mute)}
+#s4 .lit.this{border:1.5px solid var(--gold);background:rgba(255,209,102,.08);animation:glow 2.6s ease-in-out infinite}
+#s4 .lit.this .t{color:var(--gold);font-size:26px}
+@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(255,209,102,0),var(--shadow)}50%{box-shadow:0 0 42px rgba(255,209,102,.35),var(--shadow)}}
+#s4 .stem{stroke:var(--faint);stroke-width:1.5;stroke-dasharray:4 5}
+#s4 .dot{transition:r .5s}
+
+/* ---------- S5 GNN ---------- */
+#s5 .cols{position:absolute;left:90px;right:90px;top:195px;display:flex;gap:34px}
+#s5 .col{flex:1;padding:22px 26px 30px;min-height:470px}
+#s5 .col svg{width:100%;height:240px;display:block}
+#s5 .col h3{margin:14px 0 10px;font-size:30px}
+#s5 .col p{font-size:22px;line-height:1.4;color:var(--mute);margin:12px 0 0}
+#s5 .col.star{border-color:rgba(255,209,102,.55)}
+#s5 .bottom{position:absolute;left:90px;right:90px;bottom:92px;text-align:center;font-size:29px}
+.mini line{stroke:var(--edge);stroke-linecap:round}
+.mini circle{stroke:var(--nodeStroke);stroke-width:2}
+
+/* ---------- S6 think 1&2 ---------- */
+#s6 .panel{position:absolute;top:190px;width:690px;height:610px;padding:28px 34px}
+#s6 .p1{left:90px} #s6 .p2{left:820px}
+#s6 h3{margin:0 0 6px;font-size:32px}
+#s6 h3 .no{color:var(--cyan);margin-right:10px}
+#s6 .vis{position:relative;height:250px;margin:6px 0 10px}
+#s6 ul{margin:8px 0 0;padding-left:24px;font-size:23px;line-height:1.5}
+#s6 li{margin:4px 0}
+#s6 li::marker{color:var(--cyan)}
+#s6 .formula{font-size:26px;text-align:center;margin:0 0 4px}
+.chip{position:absolute;font-size:16px;font-weight:600;padding:6px 13px;border-radius:999px;background:var(--card2);border:1px solid var(--line);white-space:nowrap;
+  animation:chip 4s cubic-bezier(.4,0,.2,1) infinite;opacity:0}
+@keyframes chip{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}55%{opacity:1;transform:translate(var(--tx),var(--ty)) scale(.9)}70%,100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.3)}}
+.fedge{stroke:var(--c5);stroke-linecap:round;animation:fedge 4s ease-in-out infinite}
+@keyframes fedge{0%,40%{stroke-width:4}62%{stroke-width:22}85%,100%{stroke-width:4}}
+.ripple{fill:none;stroke:var(--c2);stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:ripple 2.6s ease-out infinite}
+.ripple.b{animation-delay:1.3s}
+@keyframes ripple{0%{transform:scale(.4);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.shockarc{fill:none;stroke:var(--c2);stroke-width:3;stroke-dasharray:10 10;animation:dash 1.2s linear infinite;filter:drop-shadow(0 0 6px rgba(240,149,90,.8))}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.coastnode{animation:cpulse 2.6s ease-in-out infinite}
+@keyframes cpulse{0%,100%{filter:none}30%{filter:drop-shadow(0 0 12px var(--c2))}}
+
+/* ---------- S7 asymmetry ---------- */
+#s7 .vis{position:absolute;left:60px;top:170px;width:720px;height:680px}
+#s7 .right{position:absolute;left:820px;top:205px;width:700px}
+#s7 .say{font-size:28px;line-height:1.42;margin:0 0 22px}
+#s7 .eq{padding:24px 26px;margin:6px 0 24px;font-size:27px;text-align:center}
+#s7 .eq .lab{font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);text-align:left;margin-bottom:10px;font-weight:600}
+#s7 .notes{display:flex;flex-direction:column;gap:12px}
+#s7 .note{display:flex;gap:16px;align-items:baseline;font-size:23px;line-height:1.35}
+#s7 .note .k{flex:none;width:112px;text-align:right;font-size:26px}
+#s7 .modelab{font:600 18px "Avenir Next",sans-serif;letter-spacing:.14em;fill:var(--mute);text-anchor:middle}
+
+/* ---------- S8 close ---------- */
+#s8 .center{position:absolute;left:90px;right:90px;top:150px;text-align:center}
+#s8 h1{font-size:92px;letter-spacing:-.02em}
+#s8 .take{position:absolute;left:90px;right:90px;top:400px;display:flex;gap:30px}
+#s8 .take .card{flex:1;padding:28px 30px}
+#s8 .take h3{margin:0 0 12px;font-size:30px}
+#s8 .take p{margin:0;font-size:22px;line-height:1.45;color:var(--mute)}
+#s8 .thanks{position:absolute;left:90px;right:90px;top:720px;text-align:center;font-size:31px}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="deck">
+
+<!-- ============ 1. TITLE ============ -->
+<section class="slide" id="s1" data-steps="0">
+  <div class="left">
+    <div class="kicker">The Second AE2 Conference · Sydney · 1 December 2026</div>
+    <div class="disc">Discussion of</div>
+    <h1><span class="grad">Partial Graph Learning</span> in a Constrained Laplacian Precision Model for Hedonic Regional Trends</h1>
+    <div class="authors">Mengheng Li <span>(UTS)</span> &amp; Willem P. Sijp <span>(Neoval)</span></div>
+    <div class="rule"></div>
+    <div class="me">Discussant: <b>Yong Song</b> · University of Melbourne</div>
+  </div>
+  <svg class="hero fig" id="heroFig" viewBox="70 40 335 320"></svg>
+</section>
+
+<!-- ============ 2. FAVOURITE FIGURE ============ -->
+<section class="slide" id="s2" data-steps="3">
+  <div class="head">
+    <div class="kicker">Summary · starting from my favorite figure</div>
+    <h2>Same graph. <span class="grad">Learned strengths.</span></h2>
+  </div>
+  <svg class="figbox fig" id="mainFig" viewBox="70 40 335 320"></svg>
+  <div class="right">
+    <div class="mlabel">
+      <div class="mname"><div id="lblL"><m>\omega L =</m></div><div id="lblP" style="opacity:0"><m>P =</m></div></div>
+      <div class="matrix" id="mat"></div>
+    </div>
+    <div class="caps">
+      <div class="cap" data-cap="0">
+        <span class="tag">Standard practice</span>
+        <p>One global strength, <m>P=\omega L</m>.<br>Every neighbor counts the same.</p>
+      </div>
+      <div class="cap" data-cap="1">
+        <span class="tag goldtag">This paper</span>
+        <p>Keep the <span class="gold">zeros</span>: who can talk to whom.<br>Learn the <span class="grad">non-zeros</span>: how strongly.</p>
+      </div>
+      <div class="cap" data-cap="2">
+        <span class="tag" style="color:var(--c3);border-color:var(--c3)">Why it matters in thin markets</span>
+        <p>Region 3 has no sales this month.<br>Its trend is rebuilt from its neighbors:</p>
+        <div style="font-size:30px;margin-top:6px"><md>\mu_3 = 0.82\,\mu_5 + 0.18\,\mu_1</md></div>
+        <div class="sm">instead of a 50–50 split under equal weights.</div>
+      </div>
+    </div>
+  </div>
+  <div class="strip card" data-step="3">
+    <span class="mute">Central Queensland</span>
+    <span><span class="num">32</span> regions</span><span class="sep"></span>
+    <span><span class="num">284</span> months</span><span class="sep"></span>
+    <span><span class="num">21%</span> region-months with no sale</span><span class="sep"></span>
+    <span style="margin-left:auto">→ sharper local trends &amp; better out-of-sample fit</span>
+  </div>
+</section>
+
+<!-- ============ 3. WHY FIXED W ============ -->
+<section class="slide" id="s3" data-steps="2">
+  <div class="head">
+    <div class="kicker">The existing econometric literature</div>
+    <h2>Why insist on a <span class="grad">fixed</span> <m>W</m>?</h2>
+  </div>
+  <svg class="lock" viewBox="0 0 560 560">
+    <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f8ff0"/><stop offset="1" stop-color="#c98af0"/></linearGradient></defs>
+    <g class="shackle"><path d="M230 210 V150 a50 50 0 0 1 100 0 V210" fill="none" stroke="url(#lg1)" stroke-width="22" stroke-linecap="round"/></g>
+    <circle class="ring" cx="280" cy="350" r="165" fill="var(--card)" stroke="url(#lg1)" stroke-width="10"/>
+    <text class="bigW" x="272" y="352">W</text>
+  </svg>
+  <div class="reasons">
+    <div class="reason card" data-step="1" style="--d:0s"><div class="n">01</div><div><div class="t">Identification</div><div class="d">Separating the size of spillovers from the network that carries them</div></div></div>
+    <div class="reason card" data-step="1" style="--d:.12s"><div class="n">02</div><div><div class="t">Curse of dimensionality</div><div class="d">Up to <m>N(N-1)/2</m> links, but only so much data</div></div></div>
+    <div class="reason card" data-step="1" style="--d:.24s"><div class="n">03</div><div><div class="t">Causal inference &amp; endogeneity</div><div class="d">Spillovers are interpretable only if <m>W</m> is exogenous</div></div></div>
+    <div class="reason card" data-step="1" style="--d:.36s"><div class="n">04</div><div><div class="t">Structural restrictions</div><div class="d">Theory tells us who interacts with whom</div></div></div>
+    <div class="reason card" data-step="1" style="--d:.48s"><div class="n">05</div><div><div class="t">Computation</div><div class="d">Determinants like <m>\log|I-\rho W|</m> get costly; many weights more so</div></div></div>
+  </div>
+  <div class="verdict" data-step="2">Safe and simple. But must every link<br>be <span class="gold">equally strong</span>?</div>
+</section>
+
+<!-- ============ 4. LITERATURE MAP ============ -->
+<section class="slide" id="s4" data-steps="4">
+  <div class="head">
+    <div class="kicker">Relaxing fixed weights</div>
+    <h2>Where this paper sits</h2>
+  </div>
+  <div class="zones">
+    <div class="zone">W fixed</div>
+    <div class="zone mid">Structure fixed · strengths learned</div>
+    <div class="zone">Structure learned too</div>
+  </div>
+  <svg class="axis" viewBox="0 0 1600 900">
+    <defs>
+      <linearGradient id="axg" gradientUnits="userSpaceOnUse" x1="110" y1="0" x2="1492" y2="0"><stop offset="0" stop-color="#6f8ff0"/><stop offset=".5" stop-color="#c98af0"/><stop offset="1" stop-color="#f0955a"/></linearGradient>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f0955a"/></marker>
+    </defs>
+    <line x1="110" y1="520" x2="1492" y2="520" stroke="url(#axg)" stroke-width="4" marker-end="url(#arr)"/>
+    <text x="112" y="556" text-anchor="start" fill="var(--mute)" style="font:600 16px 'Avenir Next',sans-serif;letter-spacing:.12em">MORE OF W LEARNED FROM DATA →</text>
+    <g data-step="1" class="fx-fade"><line class="stem" x1="290" y1="440" x2="290" y2="520"/><circle class="dot" cx="290" cy="520" r="9" fill="#6f8ff0"/>
+      <line class="stem" x1="480" y1="520" x2="480" y2="590"/><circle class="dot" cx="480" cy="520" r="9" fill="#6f8ff0"/></g>
+    <g data-step="2" class="fx-fade"><line class="stem" x1="1410" y1="520" x2="1410" y2="590"/><circle class="dot" cx="1410" cy="520" r="9" fill="#f0955a"/></g>
+    <g data-step="3" class="fx-fade"><line class="stem" x1="1195" y1="440" x2="1195" y2="520"/><circle class="dot" cx="1195" cy="520" r="9" fill="#e09a8a"/>
+      <line class="stem" x1="920" y1="520" x2="920" y2="590"/><circle class="dot" cx="920" cy="520" r="9" fill="#c98af0"/></g>
+    <g data-step="4" class="fx-fade"><line class="stem" x1="800" y1="460" x2="800" y2="520" style="stroke:var(--gold);stroke-dasharray:none;stroke-width:2"/>
+      <circle cx="800" cy="520" r="14" fill="var(--gold)"/><circle cx="800" cy="520" r="24" fill="none" stroke="var(--gold)" stroke-width="2" opacity=".6"/></g>
+  </svg>
+  <!-- above axis -->
+  <div class="lit card" data-step="1" style="left:125px;top:262px;width:330px">
+    <div class="t">Heterogeneous spatial coefficients</div><div class="r">Fixed <i>W</i>, region-specific spillovers<br>Aquaro, Bailey &amp; Pesaran (2021, JAE)</div></div>
+  <div class="lit card this fx-pop" data-step="4" style="left:610px;top:248px;width:380px">
+    <div class="t">★ This paper</div><div class="r" style="color:var(--ink)">Exogenous graph (structure fixed), <br>learn the <b>strength</b> of each link</div></div>
+  <div class="lit card" data-step="3" style="left:1045px;top:262px;width:335px">
+    <div class="t">Bayesian CAR models</div><div class="r">Which neighbors really connect<br>Lu et al. (2007) · Lee&nbsp;&amp;&nbsp;Mitchell (2012,&nbsp;Biostatistics; 2013,&nbsp;JRSS-C) · CARBayes</div></div>
+  <!-- below axis -->
+  <div class="lit card" data-step="1" style="left:215px;top:592px;width:330px;--d:.15s">
+    <div class="t">Endogenous <i>W</i></div><div class="r">Conditional on its structure<br>Qu &amp; Lee (2015, JoE)</div></div>
+  <div class="lit card" data-step="3" style="left:660px;top:592px;width:340px;--d:.15s">
+    <div class="t">Graph signal processing</div><div class="r">Egilmez et al. (2017) · Cardoso et al. (2020) · Pavez (2022)<br><span style="color:var(--c4)">The <b>Laplacian</b> starts here</span></div></div>
+  <div class="lit card" data-step="2" style="left:1150px;top:592px;width:340px">
+    <div class="t">Estimate the structure of <i>W</i></div><div class="r">Bhattacharjee &amp; Jensen-Butler (2013,&nbsp;RSUE) · Lam&nbsp;&amp;&nbsp;Souza (2020,&nbsp;JBES) · de&nbsp;Paula, Rasul&nbsp;&amp;&nbsp;Souza (2025,&nbsp;REStud)</div></div>
+  <div class="footer">Li &amp; Sijp · Discussion</div>
+</section>
+
+<!-- ============ 5. GNN ============ -->
+<section class="slide" id="s5" data-steps="4">
+  <div class="head">
+    <div class="kicker">The machine-learning view</div>
+    <h2>Graph neural networks climb <span class="grad">the same ladder</span></h2>
+  </div>
+  <div class="cols">
+    <div class="col card" data-step="1">
+      <svg class="mini" id="g1" viewBox="0 0 330 230"></svg>
+      <span class="tag">Spatial econometrics · GCN</span>
+      <h3>Fixed <i>W</i></h3>
+      <p>Who links, and how strongly: both given.</p>
+    </div>
+    <div class="col card star" data-step="2">
+      <svg class="mini" id="g2" viewBox="0 0 330 230"></svg>
+      <span class="tag goldtag">≈ this paper</span>
+      <h3>Graph attention (GAT)</h3>
+      <p>Structure fixed, weights estimated:<br><span style="color:var(--ink)"><m>\alpha_{ij} = \mathrm{softmax}_j\, f(x_i, x_j)</m></span></p>
+    </div>
+    <div class="col card" data-step="3">
+      <svg class="mini" id="g3" viewBox="0 0 330 230"></svg>
+      <span class="tag">≈ estimating <i>W</i></span>
+      <h3>Full graph learning</h3>
+      <p>Structure and weights all adaptive.</p>
+    </div>
+  </div>
+  <div class="bottom" data-step="4">One lesson from ML: in attention, a weight is a <span class="gold">function of features</span>.</div>
+  <div class="footer">Li &amp; Sijp · Discussion</div>
+</section>
+
+<!-- ============ 6. THINK 1 & 2 ============ -->
+<section class="slide" id="s6" data-steps="2">
+  <div class="head">
+    <div class="kicker">Something to think about</div>
+    <h2>What could drive the weights?</h2>
+  </div>
+  <div class="panel card p1" data-step="1">
+    <h3><span class="no">1</span>Feature-driven weights</h3>
+    <div class="vis">
+      <svg viewBox="0 0 620 250" style="position:absolute;inset:0;width:100%;height:100%">
+        <line class="fedge" x1="140" y1="170" x2="480" y2="170"/>
+        <circle cx="140" cy="170" r="34" fill="var(--c1)" stroke="var(--nodeStroke)" stroke-width="2.5"/>
+        <circle cx="480" cy="170" r="34" fill="var(--c4)" stroke="var(--nodeStroke)" stroke-width="2.5"/>
+        <text x="140" y="171" text-anchor="middle" dominant-baseline="central" style="font:italic 26px KaTeX_Math,serif;fill:#10131a">i</text>
+        <text x="480" y="171" text-anchor="middle" dominant-baseline="central" style="font:italic 26px KaTeX_Math,serif;fill:#10131a">j</text>
+      </svg>
+      <div class="chip" style="left:20px;top:8px;--tx:240px;--ty:140px;animation-delay:0s">distance</div>
+      <div class="chip" style="left:170px;top:0px;--tx:110px;--ty:150px;animation-delay:.25s">school zones</div>
+      <div class="chip" style="left:340px;top:0px;--tx:-40px;--ty:150px;animation-delay:.5s">income mix</div>
+      <div class="chip" style="left:490px;top:8px;--tx:-170px;--ty:140px;animation-delay:.75s">commuting</div>
+    </div>
+    <div class="formula"><md>\omega_{ij} = \exp\!\big(z_{ij}'\gamma\big)</md></div>
+    <ul>
+      <li>Explains <i>why</i> a link is strong</li>
+      <li>Far fewer parameters to learn</li>
+      <li>Carries over to new or unseen regions</li>
+    </ul>
+  </div>
+  <div class="panel card p2" data-step="2">
+    <h3><span class="no">2</span>Disjoint areas, same shock</h3>
+    <div class="vis">
+      <svg viewBox="0 0 620 250" style="position:absolute;inset:0;width:100%;height:100%" id="shockSvg">
+        <path d="M560 0 C 530 50, 590 90, 550 130 S 520 200, 560 250" fill="none" stroke="var(--cyan)" stroke-width="3" opacity=".5"/>
+        <text x="600" y="22" text-anchor="end" style="font:600 14px 'Avenir Next',sans-serif;letter-spacing:.14em;fill:var(--cyan);opacity:.8">COAST</text>
+        <g stroke="var(--edge)" stroke-width="3" opacity=".55">
+          <line x1="80" y1="70" x2="200" y2="50"/><line x1="80" y1="70" x2="120" y2="180"/><line x1="200" y1="50" x2="320" y2="90"/>
+          <line x1="120" y1="180" x2="250" y2="190"/><line x1="200" y1="50" x2="250" y2="190"/><line x1="320" y1="90" x2="250" y2="190"/>
+          <line x1="320" y1="90" x2="440" y2="40"/><line x1="320" y1="90" x2="430" y2="150"/><line x1="250" y1="190" x2="430" y2="150"/>
+          <line x1="440" y1="40" x2="520" y2="60"/><line x1="430" y1="150" x2="510" y2="215"/><line x1="440" y1="40" x2="430" y2="150"/>
+        </g>
+        <path class="shockarc" d="M520 60 C 640 110, 640 170, 510 215"/>
+        <circle class="ripple" cx="520" cy="60" r="16"/><circle class="ripple b" cx="520" cy="60" r="16"/>
+        <circle class="ripple" cx="510" cy="215" r="16"/><circle class="ripple b" cx="510" cy="215" r="16"/>
+        <g stroke="var(--nodeStroke)" stroke-width="2">
+          <circle cx="80" cy="70" r="15" fill="var(--c1)"/><circle cx="200" cy="50" r="15" fill="var(--c3)"/><circle cx="120" cy="180" r="15" fill="var(--c4)"/>
+          <circle cx="250" cy="190" r="15" fill="var(--c1)"/><circle cx="320" cy="90" r="15" fill="var(--c5)"/><circle cx="440" cy="40" r="15" fill="var(--c3)"/>
+          <circle cx="430" cy="150" r="15" fill="var(--c4)"/>
+          <circle class="coastnode" cx="520" cy="60" r="17" fill="var(--c2)"/><circle class="coastnode" cx="510" cy="215" r="17" fill="var(--c2)"/>
+        </g>
+      </svg>
+    </div>
+    <ul>
+      <li>Coastal towns share <b>tourism</b> shocks; mining towns share <b>commodity</b> shocks without sharing a border</li>
+      <li>Let the graph go beyond geography: economic links, or a common factor on top of the Laplacian</li>
+    </ul>
+  </div>
+  <div class="footer">Li &amp; Sijp · Discussion</div>
+</section>
+
+<!-- ============ 7. ASYMMETRY ============ -->
+<section class="slide" id="s7" data-steps="3">
+  <div class="head">
+    <div class="kicker">Something to think about · 3</div>
+    <h2>Who moves <span class="grad">first</span>?</h2>
+  </div>
+  <svg class="vis" id="ripSvg" viewBox="0 0 720 680"></svg>
+  <div class="right">
+    <p class="say">A Laplacian is symmetric, <m>\omega_{ij}=\omega_{ji}</m>.<br>It says who moves <b>together</b>.</p>
+    <p class="say" data-step="1">But housing markets have <span class="gold">influencers</span> and <span class="gold">first movers</span>: the ripple effect.</p>
+    <div class="eq card" data-step="2">
+      <div class="lab">A structural version on the same graph</div>
+      <md>\Delta\mu_t = \htmlClass{hlA}{A}\,\Delta\mu_{t-1} + \eta_t,\qquad \eta_t \sim N\big(0,\, \htmlClass{hlP}{P}^{-1}\big)</md>
+    </div>
+    <div class="notes">
+      <div class="note" data-step="3" style="--d:0s"><div class="k hlP"><m>P</m></div><div>who moves <b>together</b>: symmetric, learned on the graph</div></div>
+      <div class="note" data-step="3" style="--d:.15s"><div class="k hlA"><m>A</m></div><div>who moves <b>first</b>: sparse on the same graph, <m>a_{ij}\neq a_{ji}</m></div></div>
+      <div class="note" data-step="3" style="--d:.3s"><div class="k"><m>A=I</m></div><div>gives back the paper's model <span class="mute">(<m>p=1</m>)</span></div></div>
+    </div>
+  </div>
+  <div class="footer">Li &amp; Sijp · Discussion</div>
+</section>
+
+<!-- ============ 8. CLOSE ============ -->
+<section class="slide" id="s8" data-steps="2">
+  <div class="center">
+    <div class="kicker" style="margin-bottom:22px">Bottom line</div>
+    <h1>Keep the map. <span class="grad">Learn the roads.</span></h1>
+  </div>
+  <div class="take">
+    <div class="card" data-step="1" style="--d:0s"><h3>A sweet spot</h3><p>Between a fixed <i>W</i> and learning everything: sparse, interpretable, and valid by construction.</p></div>
+    <div class="card" data-step="1" style="--d:.15s"><h3>A real payoff</h3><p>In thin local housing markets, borrow more from the <i>right</i> neighbors.</p></div>
+    <div class="card" data-step="1" style="--d:.3s"><h3>Open doors</h3><p>Feature-driven weights · links beyond geography · who moves first.</p></div>
+  </div>
+  <div class="thanks" data-step="2">Congratulations, <b>Mengheng &amp; Willem</b>. A paper I enjoyed reading. <span class="grad" style="font-weight:700">Thank you!</span></div>
+</section>
+
+</div>
+<div id="progress"></div>
+<div id="counter"></div>
+<div id="hint"><kbd>→</kbd>/<kbd>Space</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>T</kbd> light / dark</div>
+
+<script>
+(()=>{
+const NS='http://www.w3.org/2000/svg';
+if(location.search.includes('shot'))document.documentElement.classList.add('noanim');
+if(location.search.includes('light'))document.documentElement.dataset.theme='light';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(tag,attrs={},parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
+const lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const COL=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)'];
+const PAL=['#6f8ff0','#f0955a','#74c27a','#c98af0','#f0c75a'];
+
+/* ---------- stage scaling ---------- */
+const deck=$('#deck');
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);deck.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+
+/* ---------- the favourite figure ---------- */
+const FIG={pos:{1:[238,80],2:[362,168],3:[315,318],4:[162,318],5:[113,170]},
+  edges:[[1,2,.80],[1,3,.20],[1,4,.50],[2,5,.25],[3,5,.90],[4,5,.35]]};
+function drawFig(svg){
+  const gE=el('g',{},svg), gP=el('g',{},svg), gN=el('g',{},svg);
+  const edges=FIG.edges.map(([a,b,w])=>{const [x1,y1]=FIG.pos[a],[x2,y2]=FIG.pos[b];
+    const e=el('line',{x1,y1,x2,y2,class:'edge'+((a===3||b===3)?' to3':'')},gE);e.style.strokeWidth=7;return {a,b,w,el:e};});
+  const nodes={};
+  for(const id of [1,2,3,4,5]){const [x,y]=FIG.pos[id];const g=el('g',{class:'node n'+id},gN);
+    const halo=el('circle',{cx:x,cy:y,r:34,fill:COL[id-1],class:'halo'},g);
+    const c=el('circle',{cx:x,cy:y,r:20,class:'main'},g);c.style.fill=COL[id-1];
+    const t=el('text',{x,y:y+1},g);t.textContent=id;nodes[id]={g,c,halo,x,y};}
+  return {edges,nodes,gP,svg};
+}
+
+/* hero (title) */
+const hero=drawFig($('#heroFig'));
+
+/* S2 */
+const main=drawFig($('#mainFig'));
+{ // labels on S2 figure
+  const s=main.svg;
+  const a=el('text',{x:190,y:274,class:'wl','text-anchor':'middle'},s);a.textContent='0.82';
+  const b=el('text',{x:306,y:192,class:'wl','text-anchor':'middle'},s);b.textContent='0.18';
+  const n=el('text',{x:315,y:354,class:'nosale','text-anchor':'middle'},s);n.textContent='NO SALES';
+}
+const Pm=[[1.5,-.8,-.2,-.5,0],[-.8,1.05,0,0,-.25],[-.2,0,1.1,0,-.9],[-.5,0,0,.85,-.35],[0,-.25,-.9,-.35,1.5]];
+const Lm=[[3,-1,-1,-1,0],[-1,2,0,0,-1],[-1,0,2,0,-1],[-1,0,0,2,-1],[0,-1,-1,-1,3]];
+const mat=$('#mat'), cells=[];
+for(let i=0;i<5;i++)for(let j=0;j<5;j++){const c=document.createElement('div');
+  c.className='cell'+(i===j?' dg':'')+(Pm[i][j]===0?' z':' nz')+(i===2?' r3':'');mat.appendChild(c);cells.push(c);}
+let mcur=Lm.flat().slice(), mInt=true, mTween=null;
+const fmt=(v,int)=>{if(Math.abs(v)<1e-9)return '0';const s=int?String(Math.round(Math.abs(v))):Math.abs(v).toFixed(2);return (v<0?'−':'')+s;};
+function paintMat(int){cells.forEach((c,k)=>c.textContent=fmt(mcur[k],int));}
+paintMat(true);
+function tweenMat(target,int){
+  const from=mcur.slice(), to=target.flat(), t0=performance.now(), D=document.documentElement.classList.contains('noanim')?1:1300;
+  if(mTween)cancelAnimationFrame(mTween);
+  const f=now=>{const t=clamp((now-t0)/D,0,1),e=ease(t);mcur=from.map((v,k)=>lerp(v,to[k],e));paintMat(t>=1?int:false);
+    if(t<1)mTween=requestAnimationFrame(f);};
+  mTween=requestAnimationFrame(f);
+}
+let s2het=false, s2flow=false, parts=[], acc={1:0,5:0}, glow3=0;
+function s2hook(s){
+  const het=s>=1;
+  main.edges.forEach(e=>e.el.style.strokeWidth=het?(2+e.w*20):7);
+  if(het!==s2het){tweenMat(het?Pm:Lm,!het);s2het=het;}
+  $('#lblL').style.opacity=het?0:1;$('#lblP').style.opacity=het?1:0;
+  mat.classList.remove('showzeros');void mat.offsetWidth;if(s===1)mat.classList.add('showzeros');
+  mat.classList.toggle('hl3',s>=2);
+  s2flow=s>=2;main.svg.classList.toggle('flow',s2flow);if(!s2flow){parts.forEach(p=>p.el.remove());parts=[];}
+  $$('#s2 .cap').forEach(c=>c.classList.toggle('on',+c.dataset.cap===Math.min(s,2)));
+}
+function s2frame(t,dt){
+  if(!s2flow)return;
+  const rates={5:.9*7,1:.2*7};
+  for(const src of [5,1]){acc[src]+=dt*rates[src];while(acc[src]>=1){acc[src]-=1;
+    const p={src,u:0,sp:.55+Math.random()*.15,off:(Math.random()-.5)*6,el:el('circle',{r:5.5,fill:PAL[src-1]},main.gP)};parts.push(p);}}
+  const [x3,y3]=FIG.pos[3];
+  parts=parts.filter(p=>{p.u+=dt*p.sp;const [x0,y0]=FIG.pos[p.src];const L=Math.hypot(x3-x0,y3-y0),nx=-(y3-y0)/L,ny=(x3-x0)/L;
+    const u=Math.min(p.u,1),uu=u*(1-22/L);
+    p.el.setAttribute('cx',lerp(x0,x3,uu)+nx*p.off);p.el.setAttribute('cy',lerp(y0,y3,uu)+ny*p.off);
+    p.el.setAttribute('opacity',u<.08?u/.08:1);
+    if(p.u>=1){p.el.remove();glow3=Math.min(1,glow3+.25);return false;}return true;});
+  glow3*=Math.pow(.05,dt);main.nodes[3].halo.style.opacity=glow3*.45;
+}
+
+/* hero breathing: equal <-> learned */
+function heroFrame(t){const m=(1-Math.cos(t*.55))/2,mm=ease(m);
+  hero.edges.forEach(e=>e.el.style.strokeWidth=lerp(7,2+e.w*20,mm));
+  for(const id in hero.nodes){hero.nodes[id].halo.style.opacity=.18+.12*Math.sin(t*1.3+id*1.7);}
+}
+
+/* ---------- S5 mini graphs ---------- */
+const MN=[[40,60],[130,28],[225,70],[295,40],[60,180],[165,150],[275,190]];
+const ME=[[0,1],[1,2],[2,3],[0,4],[4,5],[5,6],[1,5],[2,5],[2,6],[3,6]];
+const MX=[[0,5],[1,3],[4,6],[0,2],[3,5],[1,4]];
+function mini(svg,edges){const gE=el('g',{},svg),gN=el('g',{},svg);
+  const L=edges.map(([a,b])=>el('line',{x1:MN[a][0],y1:MN[a][1],x2:MN[b][0],y2:MN[b][1]},gE));
+  MN.forEach(([x,y],k)=>el('circle',{cx:x,cy:y,r:13,fill:PAL[k%5]},gN));return L;}
+const g1=mini($('#g1'),ME), g2=mini($('#g2'),ME), g3=mini($('#g3'),ME.concat(MX));
+g1.forEach(l=>l.style.strokeWidth=4);
+const w2=ME.map((_,k)=>.15+.85*((k*37%11)/10)), ph=ME.concat(MX).map((_,k)=>k*1.91);
+function s5frame(t){
+  g2.forEach((l,k)=>{l.style.strokeWidth=1.5+11*clamp(w2[k]+.28*Math.sin(t*.7+ph[k]),.05,1);});
+  g3.forEach((l,k)=>{const v=Math.sin(t*.55+ph[k]*1.3)+(k<ME.length?.35:-.25);const a=clamp(v*1.4,0,1);
+    l.style.opacity=a;l.style.strokeWidth=1.5+9*a*(.4+.6*((k*53%7)/6));});
+}
+
+/* ---------- S7 ripple ---------- */
+const rs=$('#ripSvg');
+const RN=[{x:330,y:360,r:34,tier:0,c:4}];
+const ring1=[[-1.9,155],[-0.55,165],[0.85,160],[2.35,160]];
+ring1.forEach(([a,d],k)=>RN.push({x:330+d*Math.cos(a),y:360+d*Math.sin(a),r:22,tier:1,c:[0,2,3,1][k],par:0}));
+const ring2=[[1,-2.2,130],[1,-1.5,135],[2,-.75,130],[2,-.1,135],[3,.6,135],[3,1.3,130],[4,2.1,130],[4,2.85,130]];
+ring2.forEach(([p,a,d],k)=>{const P=RN[p];RN.push({x:P.x+d*Math.cos(a),y:P.y+d*Math.sin(a),r:16,tier:2,c:k%5,par:p});});
+const gUE=el('g',{},rs),gAE=el('g',{},rs),gRP=el('g',{},rs),gRN=el('g',{},rs);
+el('defs',{},rs).innerHTML='<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f0c75a"/></marker>';
+const und=[];RN.forEach((n,k)=>{if(n.par!==undefined)und.push([n.par,k]);});und.push([1,2],[2,3],[3,4],[4,1]);
+und.forEach(([a,b])=>el('line',{x1:RN[a].x,y1:RN[a].y,x2:RN[b].x,y2:RN[b].y,stroke:'var(--edge)','stroke-width':3,opacity:.35},gUE));
+const arrows=RN.map((n,k)=>{if(n.par===undefined)return null;const P=RN[n.par],dx=n.x-P.x,dy=n.y-P.y,L=Math.hypot(dx,dy);
+  return el('line',{x1:P.x+dx/L*(P.r+4),y1:P.y+dy/L*(P.r+4),x2:n.x-dx/L*(n.r+6),y2:n.y-dy/L*(n.r+6),stroke:'#f0c75a','stroke-width':3.5,'marker-end':'url(#ah)',opacity:0,style:'transition:opacity .8s'},gAE);});
+const RNel=RN.map(n=>{const g=el('g',{},gRN);const h=el('circle',{cx:n.x,cy:n.y,r:n.r+16,fill:PAL[n.c],opacity:0},g);
+  el('circle',{cx:n.x,cy:n.y,r:n.r,fill:PAL[n.c],stroke:'var(--nodeStroke)','stroke-width':2.5},g);return h;});
+const modeT=el('text',{x:360,y:40,class:'modelab'},rs);
+let ripMode=0, rparts=[];
+function s7hook(s){ripMode=s>=1?1:0;arrows.forEach(a=>a&&(a.style.opacity=ripMode?.9:0));
+  modeT.textContent=ripMode?'THE CENTER MOVES FIRST · OTHERS FOLLOW  (A)':'EVERYONE MOVES TOGETHER  (P)';modeT.style.fill=ripMode?'var(--c5)':'var(--c1)';}
+function s7frame(t,dt){
+  const C=3.6;
+  if(!ripMode){const g=Math.pow((1+Math.sin(t*2.2))/2,2);RNel.forEach(h=>h.setAttribute('opacity',g*.5));rparts.forEach(p=>p.remove());rparts=[];return;}
+  const ph=(t%C)/C*3;
+  RNel.forEach((h,k)=>{const d=ph-RN[k].tier*1;const g=d>=0&&d<1.1?Math.pow(Math.sin(Math.PI*clamp(d/1.1,0,1)),2):0;h.setAttribute('opacity',g*.6);});
+  rparts.forEach(p=>p.remove());rparts=[];
+  RN.forEach((n,k)=>{if(n.par===undefined)return;const P=RN[n.par];const u=ph-(P.tier*1+.35);if(u<0||u>.75)return;const e=ease(u/.75);
+    rparts.push(el('circle',{cx:lerp(P.x,n.x,e),cy:lerp(P.y,n.y,e),r:6,fill:'#f0c75a'},gRP));});
+}
+
+/* ---------- background network ---------- */
+const cv=$('#bg'),cx=cv.getContext('2d');let W,H,DPR,pts=[];
+function bgInit(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+  const n=Math.round(clamp(W*H/22000,40,90));pts=Array.from({length:n},(_,k)=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*12,vy:(Math.random()-.5)*12,c:PAL[k%5],ph:Math.random()*6}));}
+addEventListener('resize',bgInit);bgInit();
+let bgI=1,bgTarget=1;
+function bgFrame(t,dt){
+  bgI+= (bgTarget-bgI)*Math.min(1,dt*2);
+  cx.clearRect(0,0,W,H);const D=170, light=document.documentElement.dataset.theme==='light';
+  for(const p of pts){p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20;}
+  cx.lineCap='round';
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d>D)continue;
+    const w=(.5+.5*Math.sin(t*.6+a.ph+b.ph));cx.strokeStyle=light?`rgba(40,60,110,${(1-d/D)*.22*bgI})`:`rgba(170,190,240,${(1-d/D)*.28*bgI})`;
+    cx.lineWidth=.6+2.6*w*(1-d/D);cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();}
+  for(const p of pts){cx.globalAlpha=.55*bgI;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2.6,0,7);cx.fill();}
+  cx.globalAlpha=1;
+}
+
+/* ---------- navigation ---------- */
+const slides=$$('.slide'), N=slides.length;
+const hooks={s2:s2hook,s7:s7hook};
+const frames={s1:heroFrame,s2:s2frame,s5:s5frame,s7:s7frame};
+let cur=-1, step=0;
+const nsteps=i=>+slides[i].dataset.steps||0;
+function show(i,s){
+  i=clamp(i,0,N-1);s=clamp(s,0,nsteps(i));
+  slides.forEach((e,k)=>{e.classList.toggle('active',k===i);e.classList.toggle('past',k<i);});
+  cur=i;step=s;const sl=slides[i];
+  $$('[data-step]',sl).forEach(f=>f.classList.toggle('shown',+f.dataset.step<=s));
+  if(sl.id==='s3')sl.classList.toggle('open',s>=2);
+  hooks[sl.id]&&hooks[sl.id](s);
+  bgTarget=(sl.id==='s1'||sl.id==='s8')?1:.32;
+  $('#progress').style.width=(100*(i+(nsteps(i)?s/(nsteps(i)+1):0))/(N-1))+'%';
+  $('#counter').textContent=(i+1)+' / '+N;
+  $('#hint').style.opacity=i===0?1:0;
+  try{history.replaceState(null,'','#'+(i+1)+(s?'.'+s:''));}catch(e){}
+}
+function next(){if(step<nsteps(cur))show(cur,step+1);else if(cur<N-1)show(cur+1,0);}
+function prev(){if(step>0)show(cur,step-1);else if(cur>0)show(cur-1,nsteps(cur-1));}
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key;
+  if(['ArrowRight','ArrowDown',' ','PageDown','Enter','n'].includes(k)){e.preventDefault();next();}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace','p'].includes(k)){e.preventDefault();prev();}
+  else if(k==='Home')show(0,0);else if(k==='End')show(N-1,nsteps(N-1));
+  else if(k==='f'||k==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen();}
+  else if(k==='t'||k==='T'){const r=document.documentElement;r.dataset.theme=r.dataset.theme==='light'?'dark':'light';}
+  else if(/^[1-9]$/.test(k))show(+k-1,0);
+});
+addEventListener('click',e=>{if(e.button===0)(e.clientX<innerWidth*.18?prev:next)();});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)(d<0?next:prev)();tx=null;});
+
+/* ---------- main loop ---------- */
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+  bgFrame(t,dt);const f=frames[slides[cur].id];f&&f(t,dt);requestAnimationFrame(loop);}
+const m=(location.hash||'').match(/^#(\d+)(?:\.(\d+))?/);
+show(m?+m[1]-1:0,m&&m[2]?+m[2]:0);
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
