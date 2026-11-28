@@ -138,19 +138,27 @@ h2{font-size:54px;margin-top:10px}
 #s3 .verdict{position:absolute;left:90px;width:560px;top:770px;text-align:center;font-size:27px;line-height:1.35}
 
 /* ---------- S4 map ---------- */
-#s4 .zones{position:absolute;left:100px;right:100px;top:190px;height:640px;display:flex}
-#s4 .zone{flex:1;border-left:1px dashed var(--line);padding-top:4px;text-align:center;font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600}
-#s4 .zone:first-child{border-left:none}
-#s4 .zone.mid{background:linear-gradient(180deg,rgba(255,209,102,.06),transparent 70%);color:var(--gold)}
+#s4 .wdec{position:absolute;right:90px;top:58px;padding:14px 26px;display:flex;align-items:center;gap:26px}
+#s4 .wdec .f{font-size:30px}
+#s4 .wdec .lg{font-size:17px;line-height:1.55;color:var(--mute)}
+#s4 .wdec .lg b{color:var(--ink);font-weight:600}
+#s4 .grid{position:absolute;left:250px;top:200px;width:1260px;height:590px;border-radius:22px;border:1px solid var(--line);overflow:hidden}
+#s4 .grid .q{position:absolute;width:50%;height:50%}
+#s4 .grid .tl{left:0;top:0;background:linear-gradient(135deg,rgba(255,209,102,.13),rgba(255,209,102,.02) 75%)}
+#s4 .grid .vline{position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--faint)}
+#s4 .grid .hline{position:absolute;top:50%;left:0;right:0;border-top:1px dashed var(--faint)}
+#s4 .qlab{position:absolute;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:600}
+#s4 .ax{position:absolute;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:600;white-space:nowrap}
+#s4 .ax b{color:var(--ink)}
+#s4 .tick{position:absolute;font-size:22px;font-weight:600;white-space:nowrap}
 #s4 svg.axis{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
-#s4 .lit{position:absolute;padding:16px 20px;font-size:17px;line-height:1.38}
-#s4 .lit .t{font-size:22px;font-weight:600;margin-bottom:7px;line-height:1.2}
+#s4 .lit{position:absolute;padding:14px 18px;font-size:16.5px;line-height:1.36}
+#s4 .lit .t{font-size:21px;font-weight:600;margin-bottom:6px;line-height:1.2}
 #s4 .lit .r{color:var(--mute)}
-#s4 .lit.this{border:1.5px solid var(--gold);background:rgba(255,209,102,.08);animation:glow 2.6s ease-in-out infinite}
-#s4 .lit.this .t{color:var(--gold);font-size:26px}
+#s4 .lit .d{color:var(--ink);opacity:.85;margin-bottom:4px}
+#s4 .lit.this{border:1.5px solid var(--gold);background:rgba(255,209,102,.10);animation:glow 2.6s ease-in-out infinite}
+#s4 .lit.this .t{color:var(--gold);font-size:25px}
 @keyframes glow{0%,100%{box-shadow:0 0 0 rgba(255,209,102,0),var(--shadow)}50%{box-shadow:0 0 42px rgba(255,209,102,.35),var(--shadow)}}
-#s4 .stem{stroke:var(--faint);stroke-width:1.5;stroke-dasharray:4 5}
-#s4 .dot{transition:r .5s}
 
 /* ---------- S5 GNN ---------- */
 #s5 .cols{position:absolute;left:90px;right:90px;top:195px;display:flex;gap:34px}
@@ -239,11 +247,11 @@ h2{font-size:54px;margin-top:10px}
     <div class="caps">
       <div class="cap" data-cap="0">
         <span class="tag">Standard practice</span>
-        <p>One global strength, <m>P=\omega L</m>.<br>Every neighbor counts the same.</p>
+        <p>Structure fixed, values fixed:<br><m>P=\omega L</m>, every neighbor counts the same.</p>
       </div>
       <div class="cap" data-cap="1">
         <span class="tag goldtag">This paper</span>
-        <p>Keep the <span class="gold">zeros</span>: who can talk to whom.<br>Learn the <span class="grad">non-zeros</span>: how strongly.</p>
+        <p>Keep the <span class="gold">zeros</span>: the structure, who can talk to whom.<br>Learn the <span class="grad">non-zeros</span>: the values, how strongly.</p>
       </div>
       <div class="cap" data-cap="2">
         <span class="tag" style="color:var(--c3);border-color:var(--c3)">Why it matters in thin markets</span>
@@ -281,50 +289,68 @@ h2{font-size:54px;margin-top:10px}
     <div class="reason card" data-step="1" style="--d:.36s"><div class="n">04</div><div><div class="t">Structural restrictions</div><div class="d">Theory tells us who interacts with whom</div></div></div>
     <div class="reason card" data-step="1" style="--d:.48s"><div class="n">05</div><div><div class="t">Computation</div><div class="d">Determinants like <m>\log|I-\rho W|</m> get costly; many weights more so</div></div></div>
   </div>
-  <div class="verdict" data-step="2">Safe and simple. But must every link<br>be <span class="gold">equally strong</span>?</div>
+  <div class="verdict" data-step="2">Safe and simple. But given the structure,<br>must every link be <span class="gold">equally strong</span>?</div>
 </section>
 
 <!-- ============ 4. LITERATURE MAP ============ -->
-<section class="slide" id="s4" data-steps="4">
+<section class="slide" id="s4" data-steps="5">
   <div class="head">
     <div class="kicker">Relaxing fixed weights</div>
     <h2>Where this paper sits</h2>
   </div>
-  <div class="zones">
-    <div class="zone">W fixed</div>
-    <div class="zone mid">Structure fixed · strengths learned</div>
-    <div class="zone">Structure learned too</div>
+  <div class="wdec card">
+    <div class="f"><m>W = G \odot \Omega</m></div>
+    <div class="lg"><b><m>G</m></b> structure: where the zeros are (topology)<br><b><m>\Omega</m></b> values: the non-zero strengths</div>
   </div>
+
+  <div class="grid">
+    <div class="q tl"></div>
+    <div class="vline"></div><div class="hline"></div>
+  </div>
+  <div class="qlab" style="left:270px;top:212px;color:var(--gold)">Structure fixed · values estimated</div>
+  <div class="qlab" style="right:110px;top:212px">Both learned</div>
+  <div class="qlab" style="left:270px;top:766px">Both fixed</div>
+  <div class="qlab" style="right:110px;top:766px">Structure learned · values constant</div>
+
+  <!-- axes -->
   <svg class="axis" viewBox="0 0 1600 900">
-    <defs>
-      <linearGradient id="axg" gradientUnits="userSpaceOnUse" x1="110" y1="0" x2="1492" y2="0"><stop offset="0" stop-color="#6f8ff0"/><stop offset=".5" stop-color="#c98af0"/><stop offset="1" stop-color="#f0955a"/></linearGradient>
-      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f0955a"/></marker>
-    </defs>
-    <line x1="110" y1="520" x2="1492" y2="520" stroke="url(#axg)" stroke-width="4" marker-end="url(#arr)"/>
-    <text x="112" y="556" text-anchor="start" fill="var(--mute)" style="font:600 16px 'Avenir Next',sans-serif;letter-spacing:.12em">MORE OF W LEARNED FROM DATA →</text>
-    <g data-step="1" class="fx-fade"><line class="stem" x1="290" y1="440" x2="290" y2="520"/><circle class="dot" cx="290" cy="520" r="9" fill="#6f8ff0"/>
-      <line class="stem" x1="480" y1="520" x2="480" y2="590"/><circle class="dot" cx="480" cy="520" r="9" fill="#6f8ff0"/></g>
-    <g data-step="2" class="fx-fade"><line class="stem" x1="1410" y1="520" x2="1410" y2="590"/><circle class="dot" cx="1410" cy="520" r="9" fill="#f0955a"/></g>
-    <g data-step="3" class="fx-fade"><line class="stem" x1="1195" y1="440" x2="1195" y2="520"/><circle class="dot" cx="1195" cy="520" r="9" fill="#e09a8a"/>
-      <line class="stem" x1="920" y1="520" x2="920" y2="590"/><circle class="dot" cx="920" cy="520" r="9" fill="#c98af0"/></g>
-    <g data-step="4" class="fx-fade"><line class="stem" x1="800" y1="460" x2="800" y2="520" style="stroke:var(--gold);stroke-dasharray:none;stroke-width:2"/>
-      <circle cx="800" cy="520" r="14" fill="var(--gold)"/><circle cx="800" cy="520" r="24" fill="none" stroke="var(--gold)" stroke-width="2" opacity=".6"/></g>
+    <defs><marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--mute)"/></marker>
+      <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--gold)"/></marker></defs>
+    <line x1="232" y1="790" x2="232" y2="206" stroke="var(--mute)" stroke-width="2" marker-end="url(#arr4)"/>
+    <line x1="250" y1="808" x2="1504" y2="808" stroke="var(--mute)" stroke-width="2" marker-end="url(#arr4)"/>
+    <g data-step="5" class="fx-fade">
+      <path d="M440 590 L440 486" stroke="var(--gold)" stroke-width="4" fill="none" marker-end="url(#arrG)"/>
+      <text x="456" y="552" style="font:600 16px 'Avenir Next',sans-serif;letter-spacing:.12em;fill:var(--gold)">FREE THE VALUES</text>
+    </g>
   </svg>
-  <!-- above axis -->
-  <div class="lit card" data-step="1" style="left:125px;top:262px;width:330px">
-    <div class="t">Heterogeneous spatial coefficients</div><div class="r">Fixed <i>W</i>, region-specific spillovers<br>Aquaro, Bailey &amp; Pesaran (2021, JAE)</div></div>
-  <div class="lit card this fx-pop" data-step="4" style="left:610px;top:248px;width:380px">
-    <div class="t">★ This paper</div><div class="r" style="color:var(--ink)">Exogenous graph (structure fixed), <br>learn the <b>strength</b> of each link</div></div>
-  <div class="lit card" data-step="3" style="left:1045px;top:262px;width:335px">
-    <div class="t">Bayesian CAR models</div><div class="r">Which neighbors really connect<br>Lu et al. (2007) · Lee&nbsp;&amp;&nbsp;Mitchell (2012,&nbsp;Biostatistics; 2013,&nbsp;JRSS-C) · CARBayes</div></div>
-  <!-- below axis -->
-  <div class="lit card" data-step="1" style="left:215px;top:592px;width:330px;--d:.15s">
-    <div class="t">Endogenous <i>W</i></div><div class="r">Conditional on its structure<br>Qu &amp; Lee (2015, JoE)</div></div>
-  <div class="lit card" data-step="3" style="left:660px;top:592px;width:340px;--d:.15s">
-    <div class="t">Graph signal processing</div><div class="r">Egilmez et al. (2017) · Cardoso et al. (2020) · Pavez (2022)<br><span style="color:var(--c4)">The <b>Laplacian</b> starts here</span></div></div>
-  <div class="lit card" data-step="2" style="left:1150px;top:592px;width:340px">
-    <div class="t">Estimate the structure of <i>W</i></div><div class="r">Bhattacharjee &amp; Jensen-Butler (2013,&nbsp;RSUE) · Lam&nbsp;&amp;&nbsp;Souza (2020,&nbsp;JBES) · de&nbsp;Paula, Rasul&nbsp;&amp;&nbsp;Souza (2025,&nbsp;REStud)</div></div>
-  <div class="footer">Li &amp; Sijp · Discussion</div>
+  <div class="ax" style="left:62px;top:495px;transform:translate(-50%,-50%) rotate(-90deg)"><b>Values</b> · the non-zeros</div>
+  <div class="tick" style="left:120px;top:332px">Estimated</div>
+  <div class="tick" style="left:120px;top:628px">Constant</div>
+  <div class="ax" style="left:880px;top:832px;transform:translateX(-50%)"><b>Structure</b> · where the zeros are</div>
+  <div class="tick" style="left:520px;top:820px">Fixed</div>
+  <div class="tick" style="left:1155px;top:820px">Learned</div>
+
+  <!-- bottom-left: both fixed -->
+  <div class="lit card" data-step="1" style="left:275px;top:600px;width:330px">
+    <div class="t">Classic spatial econometrics</div><div class="r">Contiguity or distance <i>W</i>;<br>Laplacian <m>P=\omega L</m>: one global scale</div></div>
+  <div class="lit card" data-step="1" style="left:625px;top:520px;width:240px;--d:.15s">
+    <div class="t">Heterogeneous spillovers</div><div class="r"><m>\rho_i</m> vary, <i>W</i> fixed<br>Aquaro, Bailey &amp; Pesaran (2021,&nbsp;JAE)</div></div>
+  <!-- bottom-right: structure learned, values constant -->
+  <div class="lit card" data-step="2" style="left:960px;top:540px;width:480px">
+    <div class="t">Bayesian CAR / boundary detection</div><div class="d">Which neighbors are switched on (0/1)</div>
+    <div class="r">Lu et al. (2007) · Lee&nbsp;&amp;&nbsp;Mitchell (2012,&nbsp;Biostatistics; 2013,&nbsp;JRSS-C) · CARBayes</div></div>
+  <!-- top-right: both learned -->
+  <div class="lit card" data-step="3" style="left:1125px;top:246px;width:365px">
+    <div class="t">Estimate <i>W</i> itself</div>
+    <div class="r">Bhattacharjee &amp; Jensen-Butler (2013,&nbsp;RSUE) · Lam&nbsp;&amp;&nbsp;Souza (2020,&nbsp;JBES) · de&nbsp;Paula, Rasul&nbsp;&amp;&nbsp;Souza (2025,&nbsp;REStud)</div></div>
+  <!-- top-left: structure fixed, values estimated -->
+  <div class="lit card" data-step="4" style="left:275px;top:246px;width:330px">
+    <div class="t">Endogenous <i>W</i></div><div class="d">Values driven by economic variables, given the structure</div><div class="r">Qu &amp; Lee (2015, JoE)</div></div>
+  <div class="lit card" data-step="4" style="left:660px;top:246px;width:440px;--d:.15s">
+    <div class="t">Graph signal processing</div><div class="d">Learn Laplacian weights, with the structure given or learned</div>
+    <div class="r">Egilmez et al. (2017) · Cardoso et al. (2020) · Pavez (2022) · <span style="color:var(--c4)">the <b>Laplacian</b> starts here</span></div></div>
+  <div class="lit card this fx-pop" data-step="5" style="left:275px;top:388px;width:360px">
+    <div class="t">★ This paper</div><div class="r" style="color:var(--ink)">Exogenous graph <i>G</i>; estimate each <m>\omega_{ij}</m></div></div>
 </section>
 
 <!-- ============ 5. GNN ============ -->
@@ -338,19 +364,19 @@ h2{font-size:54px;margin-top:10px}
       <svg class="mini" id="g1" viewBox="0 0 330 230"></svg>
       <span class="tag">Spatial econometrics · GCN</span>
       <h3>Fixed <i>W</i></h3>
-      <p>Who links, and how strongly: both given.</p>
+      <p>Structure fixed, values fixed.</p>
     </div>
     <div class="col card star" data-step="2">
       <svg class="mini" id="g2" viewBox="0 0 330 230"></svg>
       <span class="tag goldtag">≈ this paper</span>
       <h3>Graph attention (GAT)</h3>
-      <p>Structure fixed, weights estimated:<br><span style="color:var(--ink)"><m>\alpha_{ij} = \mathrm{softmax}_j\, f(x_i, x_j)</m></span></p>
+      <p>Structure fixed, values estimated:<br><span style="color:var(--ink)"><m>\alpha_{ij} = \mathrm{softmax}_j\, f(x_i, x_j)</m></span></p>
     </div>
     <div class="col card" data-step="3">
       <svg class="mini" id="g3" viewBox="0 0 330 230"></svg>
       <span class="tag">≈ estimating <i>W</i></span>
       <h3>Full graph learning</h3>
-      <p>Structure and weights all adaptive.</p>
+      <p>Structure and values both learned.</p>
     </div>
   </div>
   <div class="bottom" data-step="4">One lesson from ML: in attention, a weight is a <span class="gold">function of features</span>.</div>
@@ -446,7 +472,7 @@ h2{font-size:54px;margin-top:10px}
     <h1>Keep the map. <span class="grad">Learn the roads.</span></h1>
   </div>
   <div class="take">
-    <div class="card" data-step="1" style="--d:0s"><h3>A sweet spot</h3><p>Between a fixed <i>W</i> and learning everything: sparse, interpretable, and valid by construction.</p></div>
+    <div class="card" data-step="1" style="--d:0s"><h3>A sweet spot</h3><p>Fix the structure, learn the values: sparse, interpretable, and valid by construction.</p></div>
     <div class="card" data-step="1" style="--d:.15s"><h3>A real payoff</h3><p>In thin local housing markets, borrow more from the <i>right</i> neighbors.</p></div>
     <div class="card" data-step="1" style="--d:.3s"><h3>Open doors</h3><p>Feature-driven weights · links beyond geography · who moves first.</p></div>
   </div>
